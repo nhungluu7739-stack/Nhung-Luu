@@ -1,0 +1,5 @@
+{
+  "name": "Đặc Sản Thốt Nốt",
+  "description": "Ứng dụng đặt hàng online các sản phẩm từ cây thốt nốt, sử dụng Gemini để tạo mô tả sản phẩm.",
+  "requestFramePermissions": []
+}

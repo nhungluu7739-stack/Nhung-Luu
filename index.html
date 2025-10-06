@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặc Sản Thốt Nốt</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1><a href="/">Đặc Sản Thốt Nốt</a></h1>
+        <div id="cart-icon" role="button" aria-label="Mở giỏ hàng" tabindex="0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+            <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h2>Hương Vị Tự Nhiên, Ngọt Lành Từ Vùng Bảy Núi</h2>
+            <p>Khám phá bộ sưu tập sản phẩm thốt nốt nguyên chất, được làm thủ công với tình yêu và sự trân trọng.</p>
+        </div>
+        <div id="products-container" class="products-grid">
+            <!-- Products will be dynamically inserted here -->
+        </div>
+    </main>
+    
+    <aside id="cart-sidebar" class="cart-sidebar" aria-modal="true" role="dialog" aria-labelledby="cart-heading">
+        <div class="cart-header">
+            <h2 id="cart-heading">Giỏ hàng của bạn</h2>
+            <button id="close-cart-btn" aria-label="Đóng giỏ hàng">&times;</button>
+        </div>
+        <div id="cart-items-container">
+            <!-- Cart items will be dynamically inserted here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Tổng cộng:</strong>
+                <span id="cart-total-price">0 VNĐ</span>
+            </div>
+            <button id="checkout-btn" class="checkout-button">Thanh Toán</button>
+        </div>
+    </aside>
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <div id="checkout-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="checkout-heading">
+            <div class="modal-header">
+                <h2 id="checkout-heading">Thông tin giao hàng</h2>
+                <button id="close-checkout-modal-btn" class="close-modal-btn" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="checkout-summary">
+                    <h3>Đơn hàng của bạn</h3>
+                    <div id="checkout-items"></div>
+                    <div id="checkout-total"></div>
+                </div>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label>Bạn là?</label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="customer-type" value="first-time" checked>
+                                Khách lần đầu
+                            </label>
+                            <label>
+                                <input type="radio" name="customer-type" value="loyal">
+                                Khách hàng thân thiết
+                            </label>
+                        </div>
+                    </div>
+                     <div class="form-group hidden" id="loyal-customer-group">
+                        <label for="loyal-customer-select">Chọn khách hàng thân thiết</label>
+                        <select id="loyal-customer-select" name="loyal-customer">
+                            <option value="">-- Chọn tên --</option>
+                            <option value="Chị Thủy">Chị Thủy</option>
+                            <option value="Anh An">Anh An</option>
+                            <option value="Anh Hiện">Anh Hiện</option>
+                            <option value="Chị Oanh">Chị Oanh</option>
+                            <option value="Linh">Linh</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-name">Họ và Tên</label>
+                        <input type="text" id="customer-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-phone">Số Điện Thoại</label>
+                        <input type="tel" id="customer-phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-address">Địa Chỉ Giao Hàng</label>
+                        <textarea id="customer-address" name="address" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" id="confirm-order-btn" class="checkout-button">Xác nhận đơn hàng</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="success-heading">
+            <div class="modal-header">
+                <h2 id="success-heading">Đặt hàng thành công!</h2>
+                <button id="close-success-modal-btn" class="close-modal-btn" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="success-customer-message"></div>
+                <hr>
+                <h3>Chi tiết đơn hàng (dành cho chủ shop)</h3>
+                <pre id="success-owner-summary"></pre>
+            </div>
+        </div>
+    </div>
+
+    <div id="loading-spinner" class="loading-spinner-overlay">
+        <div class="spinner"></div>
+        <p>Đang tạo mô tả sản phẩm bằng AI...</p>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@^0.7.0"
+        }
+      }
+    </script>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
